@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tejus Retro Mac Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#eaeaea;color:#111}
+
+/* NAV */
+.nav{display:flex;gap:20px;padding:15px;border-bottom:2px solid black;background:white;font-weight:600;position:sticky;top:0;z-index:10}
+.nav div{cursor:pointer;transition:0.2s}
+.nav div:hover{opacity:0.6}
+
+/* HERO */
+.hero{display:flex;justify-content:space-between;align-items:center;padding:60px;border-bottom:2px solid black;background:#f5f5f5}
+.hero h1{font-size:60px;font-weight:800}
+.hero p{margin-top:10px;max-width:400px}
+.btn{margin-top:20px;padding:10px 20px;border:2px solid black;background:white;cursor:pointer;transition:0.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:4px 4px 0 black}
+
+/* QUICK */
+.quick{display:flex;border-bottom:2px solid black}
+.quick div{flex:1;padding:20px;border-right:2px solid black;text-align:center;cursor:pointer}
+.quick div:last-child{border-right:none}
+
+.section{padding:60px;border-bottom:2px solid black}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;perspective:1000px}
+
+.card, .blog-card, .memory img{
+border:2px solid black;background:white;box-shadow:6px 6px 0 black;cursor:pointer;
+transition:transform 0.2s ease, box-shadow 0.2s ease;
+transform-style:preserve-3d;position:relative
+}
+
+.card:hover{box-shadow:10px 10px 0 black}
+.card img{width:100%;height:180px;object-fit:cover;border-bottom:2px solid black}
+.card-content{padding:20px}
+
+/* BLOG STACK */
+.blog-stack{position:relative;height:350px}
+.blog-card{position:absolute;width:300px;padding:10px}
+.blog1{top:0;left:0}
+.blog2{top:40px;left:80px}
+.blog3{top:80px;left:160px}
+.blog4{top:120px;left:240px}
+.blog5{top:160px;left:320px}
+.blog6{top:200px;left:400px}
+.blog7{top:240px;left:480px}
+
+/* MEMORY */
+.memory{display:flex;gap:20px;flex-wrap:wrap}
+.memory img{width:200px;transition:0.3s}
+.memory img:hover{transform:scale(1.08)}
+
+/* POPUP */
+.popup{
+position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+width:420px;background:white;border:2px solid black;box-shadow:6px 6px 0 black;
+display:none;z-index:999
+}
+.popup-header{background:black;color:white;padding:10px;display:flex;justify-content:space-between;cursor:move}
+.popup-content{padding:15px;font-size:14px;line-height:1.6;text-align:center}
+.popup-content img{max-width:100%}
+.close{cursor:pointer}
+
+/* EXTRA SECTIONS */
+.box{border:2px solid black;background:white;padding:20px;box-shadow:6px 6px 0 black;margin-top:20px}
+
+</style>
+</head>
+<body>
+
+<div class="nav">
+<div onclick="scrollToSec('projects')">Projects</div>
+<div onclick="scrollToSec('p5')">p5</div>
+<div onclick="scrollToSec('blogs')">Blog</div>
+<div onclick="scrollToSec('experience')">Experience</div>
+<div onclick="scrollToSec('contact')">Find me</div>
+</div>
+
+<div class="hero">
+<div>
+<h1>Hello.<br>I'm Tejus.</h1>
+<p>I build interactive portfolios, creative coding projects and unique UI experiences like retro systems.</p>
+<button class="btn" onclick="scrollToSec('projects')">Explore</button>
+</div>
+<img src="https://picsum.photos/300">
+</div>
+
+<div class="quick">
+<div onclick="scrollToSec('projects')">Projects ↗</div>
+<div onclick="scrollToSec('blogs')">Blog ↗</div>
+<div onclick="scrollToSec('memory')">Memory ↗</div>
+<div onclick="scrollToSec('contact')">Contact ↗</div>
+</div>
+
+<!-- PROJECTS -->
+<div id="projects" class="section">
+<h2>Projects</h2>
+<div class="grid">
+
+<div class="card" onclick="openPopupText('Sike is a modern streetwear fashion app concept focused on premium UI and smooth experience.')">
+<img src="https://picsum.photos/400?streetwear">
+<div class="card-content"><h3>Sike Streetwear App</h3></div>
+</div>
+
+<div class="card" onclick="openPopupText('Underrated Artists Platform helps new artists get visibility and build a community.')">
+<img src="https://picsum.photos/400?music">
+<div class="card-content"><h3>Underrated Artists Platform</h3></div>
+</div>
+
+</div>
+</div>
+
+<!-- P5 -->
+<div id="p5" class="section">
+<h2>p5.js Sketches</h2>
+<div class="grid">
+
+<div class="card" onclick="openP5('YOUR_TOY_CAR_LINK')">
+<img src="https://picsum.photos/400?car">
+<div class="card-content"><h3>Toy Car</h3></div>
+</div>
+
+<div class="card" onclick="openP5('YOUR_FACE_GENERATOR_LINK')">
+<img src="https://picsum.photos/400?face">
+<div class="card-content"><h3>Face Generator</h3></div>
+</div>
+
+</div>
+</div>
+
+<!-- BLOGS -->
+<div id="blogs" class="section">
+<h2>From the blog</h2>
+<div class="blog-stack">
+<div class="blog-card blog1" onclick="openPopupText(blogs[0])">Week 1</div>
+<div class="blog-card blog2" onclick="openPopupText(blogs[1])">Week 2</div>
+<div class="blog-card blog3" onclick="openPopupText(blogs[2])">Week 3</div>
+<div class="blog-card blog4" onclick="openPopupText(blogs[3])">Week 4</div>
+<div class="blog-card blog5" onclick="openPopupText(blogs[4])">Week 5</div>
+<div class="blog-card blog6" onclick="openPopupText(blogs[5])">Week 6</div>
+<div class="blog-card blog7" onclick="openPopupText(blogs[6])">Week 7</div>
+</div>
+</div>
+
+<!-- MEMORY -->
+<div id="memory" class="section">
+<h2>Memory</h2>
+<div class="memory">
+<img src="https://picsum.photos/200?1" onclick="openPopupImage(this.src)">
+<img src="https://picsum.photos/200?2" onclick="openPopupImage(this.src)">
+<img src="https://picsum.photos/200?3" onclick="openPopupImage(this.src)">
+<img src="https://picsum.photos/200?4" onclick="openPopupImage(this.src)">
+</div>
+</div>
+
+<!-- EXPERIENCE (NEW PAGE) -->
+<div id="experience" class="section">
+<h2>Experience</h2>
+<div class="box">Worked on UI/UX projects including Sike App and creative coding using p5.js. Focused on building smooth interactions and modern layouts.</div>
+<div class="box">Continuously improving frontend skills including animations, responsiveness and user experience design.</div>
+</div>
+
+<!-- CONTACT (NEW PAGE) -->
+<div id="contact" class="section">
+<h2>Find Me</h2>
+<p style="margin-top:10px;font-size:16px;line-height:1.6">
+Instagram • LinkedIn • GitHub<br>
+Email: yourmail@example.com
+</p>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+<div class="popup-header" id="dragHeader">Details <span class="close" onclick="closePopup()">X</span></div>
+<div id="popupContent" class="popup-content"></div>
+</div>
+
+<script>
+function scrollToSec(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+function openPopupText(text){
+document.getElementById('popupContent').innerText=text;
+document.getElementById('popup').style.display='block';
+}
+
+function openPopupImage(src){
+document.getElementById('popupContent').innerHTML=`<img src="${src}">`;
+document.getElementById('popup').style.display='block';
+}
+
+function openP5(link){window.open(link,'_blank');}
+function closePopup(){document.getElementById('popup').style.display='none';}
+
+// CLOSE ON OUTSIDE CLICK
+window.onclick=function(e){
+if(e.target==document.getElementById('popup')) closePopup();
+}
+
+// DRAG POPUP
+let popup=document.getElementById('popup');
+let header=document.getElementById('dragHeader');
+let offsetX, offsetY, isDown=false;
+
+header.onmousedown=(e)=>{
+  isDown=true;
+  offsetX=e.clientX-popup.offsetLeft;
+  offsetY=e.clientY-popup.offsetTop;
+}
+
+document.onmouseup=()=>isDown=false;
+document.onmousemove=(e)=>{
+  if(isDown){
+    popup.style.left=e.clientX-offsetX+'px';
+    popup.style.top=e.clientY-offsetY+'px';
+  }
+}
+
+// TILT
+const elements=document.querySelectorAll('.card, .blog-card, .memory img');
+elements.forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const rect=el.getBoundingClientRect();
+    const x=e.clientX-rect.left;
+    const y=e.clientY-rect.top;
+    const midX=rect.width/2;
+    const midY=rect.height/2;
+    const rotateX=((y-midY)/midY)*-8;
+    const rotateY=((x-midX)/midX)*8;
+    el.style.transform=`rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+  });
+  el.addEventListener('mouseleave',()=>{
+    el.style.transform='rotateX(0deg) rotateY(0deg) scale(1)';
+  });
+});
+
+const blogs=[
+"Worked on frontend basics, improving layout and spacing for better UI consistency.",
+"Explored animations and transitions to enhance user interaction.",
+"Focused on JavaScript logic and dynamic behavior.",
+"Built creative coding sketches using p5.js.",
+"Combined all skills into portfolio building.",
+"Improved debugging and optimization skills.",
+"Polished UI and finalized for presentation."
+];
+
+</script>
+
+</body>
+</html>
